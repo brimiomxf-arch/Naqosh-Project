@@ -17,8 +17,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          cache-key: ${{ runner.os }}-${{ hashFiles('**/package-lock.json', 'eas.json') }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -36,6 +34,9 @@ jobs:
           api-level: 37
           build-tools: 37.0.0
           ndk: 27.1.12297006
+
+      - name: Make gradlew executable
+        run: chmod +x android/gradlew
 
       - name: Build APK
         run: cd android && ./gradlew assemble${{ github.event.inputs.variant == 'release' && 'Release' || 'Debug' }}
