@@ -42,9 +42,10 @@ jobs:
         run: |
           set -euo pipefail
           # Download and install Android SDK command-line tools
-          mkdir -p "$ANDROID_SDK_ROOT/cmdline-tools/latest"
           curl -sSL "https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip" -o /tmp/cmdline-tools.zip
           unzip -q -o /tmp/cmdline-tools.zip -d /tmp/cmdline-tools-temp
+          rm -rf "$ANDROID_SDK_ROOT/cmdline-tools/latest"
+          mkdir -p "$ANDROID_SDK_ROOT/cmdline-tools/latest"
           mv /tmp/cmdline-tools-temp/cmdline-tools/* "$ANDROID_SDK_ROOT/cmdline-tools/latest/"
           rm -rf /tmp/cmdline-tools.zip /tmp/cmdline-tools-temp
           # Set up SDK paths
