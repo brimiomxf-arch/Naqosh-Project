@@ -37,28 +37,14 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
-        with:
-          api-level: 37
-          build-tools: 37.0.0
-          ndk: 27.1.12297006
-
-      - name: Verify gradlew exists
-        run: |
-          set -euo pipefail
-          if [ ! -f "android/gradlew" ]; then
-            echo "::error::android/gradlew not found - Android source files missing from build"
-            exit 1
-          fi
-          echo "gradlew found"
-
-      - name: Make gradlew executable
-        run: |
-          set -euo pipefail
-          chmod +x android/gradlew
 
       - name: Build APK
         run: |
           set -euo pipefail
+          pwd
+          ls -la
+          ls -la android
+          test -f android/gradlew && echo "gradlew found" || { echo "::error::android/gradlew not found"; exit 1; }
           VARIANT="Release"
           if [[ "${{ github.event.inputs.variant }}" == "debug" ]]; then
             VARIANT="Debug"
