@@ -58,6 +58,7 @@ jobs:
       - name: Build APK
         run: |
           set -euo pipefail
+          chmod +x android/gradlew
           pwd
           ls -la
           ls -la android
